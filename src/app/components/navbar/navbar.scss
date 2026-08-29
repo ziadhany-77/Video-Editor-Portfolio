@@ -1,0 +1,25 @@
+.navbar {
+  background-color: var(--color-black);
+  min-height: 5vh;
+}
+
+.navbar-brand img {
+  width: 60px;
+  height: auto;
+}
+
+.nav-link {
+  color: var(--color-white);
+}
+
+.nav-link:hover {
+  color: var(--color-primary-green);
+}
+
+.nav-link.active {
+  color: var(--color-primary-green);
+}
+
+.social-links i {
+  font-size: 18px;
+}

@@ -1,0 +1,56 @@
+
+/* Statistics Section */
+.statistics-section {
+    background-color: var(--color-deep-green);
+    color: var(--color-white);
+    min-height: 20vh;
+}
+
+
+/* Number */
+.stat-number {
+    font-size: 3.5rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.stat-prefix {
+    color: var(--color-primary-green);
+}
+
+
+/* Text beside number */
+.stat-label {
+    display: flex;
+    flex-direction: column;
+
+    margin-left: 12px;
+
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.stat-label span {
+    color: var(--color-white);
+    opacity: 0.85;
+}
+
+.stat-label strong {
+    color: var(--color-white);
+    font-weight: 600;
+}
+
+
+/* Mobile */
+@media (max-width: 767.98px) {
+
+    .statistics-section {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+    .stat-number {
+        font-size: 3rem;
+    }
+}
