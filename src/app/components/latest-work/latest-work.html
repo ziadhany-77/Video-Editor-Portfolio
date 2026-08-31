@@ -1,1 +1,277 @@
-<p>latest-work works!</p>
+<!-- =========================
+     MY WORK SECTION
+     ========================= -->
+<section id="latest-work" class="work-section position-relative overflow-hidden">
+  <div class="work-hud position-absolute top-0 start-0 w-100 h-100" aria-hidden="true"></div>
+
+  <div class="container-fluid position-relative" style="z-index: 1;">
+
+    <!-- SECTION TITLE -->
+    <div class="row mb-5">
+      <div class="col-12">
+        <div class="work-title-frame position-relative d-inline-block">
+          <span class="hud-tick hud-tick-tl"></span>
+          <span class="hud-tick hud-tick-tr"></span>
+          <span class="hud-tick hud-tick-bl"></span>
+          <span class="hud-tick hud-tick-br"></span>
+          <h2 class="work-title mb-0">My work</h2>
+          <span class="work-title-accent"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================
+         CATEGORY 1: UGC
+         ========================= -->
+    <div class="category-block mb-5">
+      <h3 class="category-title mb-4">UGC / Short Form</h3>
+
+      <div class="slider-wrapper position-relative">
+        <button class="slider-btn slider-btn-prev" (click)="scrollSlider('slider1', 'left')" aria-label="Previous">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button class="slider-btn slider-btn-next" (click)="scrollSlider('slider1', 'right')" aria-label="Next">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+
+        <div id="slider1"
+             class="horizontal-scroll-container">
+
+          <!-- CARD 1 -->
+          <div class="media-frame scroll-card" data-bs-toggle="modal" data-bs-target="#modalVideo1">
+            <span class="media-frame-index">01</span>
+            <div class="media-frame-body aspect-9-16 position-relative">
+              <video src="assets/videos/ugc-reel-2.mp4" poster="images/realestate.jpeg" autoplay loop muted playsinline preload="metadata" class="w-100 h-100" style="object-fit: cover;"></video>
+              <div class="video-overlay">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span>Watch Full Video</span>
+              </div>
+            </div>
+            <span class="media-frame-tick media-frame-tick-tl"></span>
+            <span class="media-frame-tick media-frame-tick-tr"></span>
+            <span class="media-frame-tick media-frame-tick-bl"></span>
+            <span class="media-frame-tick media-frame-tick-br"></span>
+          </div>
+          <div class="media-frame-caption text-center mt-2 scroll-card-caption">Brand Campaign // 0:15</div>
+
+          <!-- CARD 2 -->
+          <div class="media-frame scroll-card" data-bs-toggle="modal" data-bs-target="#modalVideo2">
+            <span class="media-frame-index">02</span>
+            <div class="media-frame-body aspect-9-16 position-relative">
+              <video src="assets/videos/ugc-reel-2.mp4" poster="images/realestate.jpeg" autoplay loop muted playsinline preload="metadata" class="w-100 h-100" style="object-fit: cover;"></video>
+              <div class="video-overlay">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span>Watch Full Video</span>
+              </div>
+            </div>
+            <span class="media-frame-tick media-frame-tick-tl"></span>
+            <span class="media-frame-tick media-frame-tick-tr"></span>
+            <span class="media-frame-tick media-frame-tick-bl"></span>
+            <span class="media-frame-tick media-frame-tick-br"></span>
+          </div>
+          <div class="media-frame-caption text-center mt-2 scroll-card-caption">Product Launch // 0:30</div>
+
+          <!-- CARD 3 -->
+          <div class="media-frame scroll-card" data-bs-toggle="modal" data-bs-target="#modalVideo3">
+            <span class="media-frame-index">03</span>
+            <div class="media-frame-body aspect-9-16 position-relative">
+              <video src="assets/videos/ugc-reel-2.mp4" poster="images/realestate.jpeg" autoplay loop muted playsinline preload="metadata" class="w-100 h-100" style="object-fit: cover;"></video>
+              <div class="video-overlay">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span>Watch Full Video</span>
+              </div>
+            </div>
+            <span class="media-frame-tick media-frame-tick-tl"></span>
+            <span class="media-frame-tick media-frame-tick-tr"></span>
+            <span class="media-frame-tick media-frame-tick-bl"></span>
+            <span class="media-frame-tick media-frame-tick-br"></span>
+          </div>
+          <div class="media-frame-caption text-center mt-2 scroll-card-caption">Lifestyle Reel // 0:22</div>
+
+          <!-- Add more cards here â€” infinite scroll works with any number -->
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================
+         CATEGORY 2: LONG FORM
+         ========================= -->
+    <div class="category-block mb-5">
+      <h3 class="category-title mb-4">Long Form</h3>
+
+      <div class="slider-wrapper position-relative">
+        <button class="slider-btn slider-btn-prev" (click)="scrollSlider('slider2', 'left')" aria-label="Previous">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button class="slider-btn slider-btn-next" (click)="scrollSlider('slider2', 'right')" aria-label="Next">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+
+        <div id="slider2"
+             class="horizontal-scroll-container">
+
+          <!-- CARD 1 -->
+          <div class="media-frame scroll-card scroll-card-wide" data-bs-toggle="modal" data-bs-target="#modalVideo4">
+            <span class="media-frame-index">01</span>
+            <div class="media-frame-body aspect-16-9 position-relative">
+              <video src="assets/videos/longform-1.mp4" poster="assets/images/longform-1-thumb.jpg" autoplay loop muted playsinline preload="metadata" class="w-100 h-100" style="object-fit: cover;"></video>
+              <div class="video-overlay">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span>Watch Full Video</span>
+              </div>
+            </div>
+            <span class="media-frame-tick media-frame-tick-tl"></span>
+            <span class="media-frame-tick media-frame-tick-tr"></span>
+            <span class="media-frame-tick media-frame-tick-bl"></span>
+            <span class="media-frame-tick media-frame-tick-br"></span>
+          </div>
+          <div class="media-frame-caption text-center mt-2 scroll-card-caption">Documentary Edit // 12:04</div>
+
+          <!-- CARD 2 -->
+          <div class="media-frame scroll-card scroll-card-wide" data-bs-toggle="modal" data-bs-target="#modalVideo5">
+            <span class="media-frame-index">02</span>
+            <div class="media-frame-body aspect-16-9 position-relative">
+                <img src="images/aa.png" alt="Abo 7meed" width="60">
+              <div class="video-overlay">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span>Watch Full Video</span>
+              </div>
+            </div>
+            <span class="media-frame-tick media-frame-tick-tl"></span>
+            <span class="media-frame-tick media-frame-tick-tr"></span>
+            <span class="media-frame-tick media-frame-tick-bl"></span>
+            <span class="media-frame-tick media-frame-tick-br"></span>
+          </div>
+          <div class="media-frame-caption text-center mt-2 scroll-card-caption">Podcast Highlight // 08:32</div>
+
+          <!-- CARD 3 -->
+          <div class="media-frame scroll-card scroll-card-wide" data-bs-toggle="modal" data-bs-target="#modalVideo6">
+            <span class="media-frame-index">03</span>
+            <div class="media-frame-body aspect-16-9 position-relative">
+              <video src="assets/videos/longform-3.mp4" poster="assets/images/longform-3-thumb.jpg" autoplay loop muted playsinline preload="metadata" class="w-100 h-100" style="object-fit: cover;"></video>
+              <div class="video-overlay">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span>Watch Full Video</span>
+              </div>
+            </div>
+            <span class="media-frame-tick media-frame-tick-tl"></span>
+            <span class="media-frame-tick media-frame-tick-tr"></span>
+            <span class="media-frame-tick media-frame-tick-bl"></span>
+            <span class="media-frame-tick media-frame-tick-br"></span>
+          </div>
+          <div class="media-frame-caption text-center mt-2 scroll-card-caption">Tutorial Series // 15:48</div>
+
+          <!-- Add more cards here -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- =========================
+     BOOTSTRAP MODALS
+     ========================= -->
+
+<!-- Modal 1 -->
+<div class="modal fade" id="modalVideo1" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Brand Campaign</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" (click)="stopModalVideo('modalVideo1')"></button>
+      </div>
+      <div class="modal-body p-0">
+        <div class="ratio ratio-16x9">
+            <iframe width="590" height="1048" src="https://www.youtube.com/embed/QSMEKva6Wqo" title="Real Estate edit | video editor" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 2 -->
+<div class="modal fade" id="modalVideo2" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Product Launch</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" (click)="stopModalVideo('modalVideo2')"></button>
+      </div>
+      <div class="modal-body p-0">
+        <div class="ratio ratio-16x9">
+            <iframe width="502" height="892" src="https://www.youtube.com/embed/Yb-tiw19mEI" title="من آخر الأعمال في المونتاج العقاري 🏦 بإستخدام مشهد درون واحد فقط وتحويله عن طريق luma" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 3 -->
+<div class="modal fade" id="modalVideo3" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Lifestyle Reel</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" (click)="stopModalVideo('modalVideo3')"></button>
+      </div>
+      <div class="modal-body p-0">
+        <div class="ratio ratio-16x9">
+            <iframe width="502" height="892" src="https://www.youtube.com/embed/FeGCM5u3J9w" title="خدمة المونتاج العقاري" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 4 (Wide) -->
+<div class="modal fade" id="modalVideo4" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Documentary Edit</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" (click)="stopModalVideo('modalVideo4')"></button>
+      </div>
+      <div class="modal-body p-0">
+        <div class="ratio ratio-16x9">
+          <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_4" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 5 (Wide) -->
+<div class="modal fade" id="modalVideo5" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Podcast Highlight</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" (click)="stopModalVideo('modalVideo5')"></button>
+      </div>
+      <div class="modal-body p-0">
+        <div class="ratio ratio-16x9">
+          <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_5" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 6 (Wide) -->
+<div class="modal fade" id="modalVideo6" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Tutorial Series</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" (click)="stopModalVideo('modalVideo6')"></button>
+      </div>
+      <div class="modal-body p-0">
+        <div class="ratio ratio-16x9">
+          <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_6" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

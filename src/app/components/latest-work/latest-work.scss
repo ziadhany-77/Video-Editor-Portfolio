@@ -1,0 +1,321 @@
+/* =========================
+   WORK SECTION
+   ========================= */
+.work-section {
+  background-color: var(--color-black, #0a0a0a);
+  padding: 120px 0 140px;
+}
+
+.work-hud {
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(20, 102, 74, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 102, 74, 0.08) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+
+/* =========================
+   HUD FRAMED TITLE
+   ========================= */
+.work-title-frame {
+  position: relative;
+  padding: 16px 32px 16px 24px;
+  background: rgba(20, 102, 74, 0.04);
+  border: 1px solid rgba(20, 102, 74, 0.25);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: border-color 0.4s ease, background 0.4s ease;
+
+  &:hover {
+    border-color: rgba(20, 102, 74, 0.6);
+    background: rgba(20, 102, 74, 0.08);
+  }
+}
+
+.work-title {
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.01em;
+  position: relative;
+  z-index: 2;
+}
+
+.work-title-accent {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 60%;
+  background: var(--color-primary-green, #14664a);
+  box-shadow: 0 0 12px var(--color-primary-green, #14664a);
+}
+
+.hud-tick {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--color-primary-green, #14664a);
+  transition: width 0.3s ease, height 0.3s ease;
+}
+.hud-tick-tl { top: -1px; left: -1px; border-top: 1px solid; border-left: 1px solid; }
+.hud-tick-tr { top: -1px; right: -1px; border-top: 1px solid; border-right: 1px solid; }
+.hud-tick-bl { bottom: -1px; left: -1px; border-bottom: 1px solid; border-left: 1px solid; }
+.hud-tick-br { bottom: -1px; right: -1px; border-bottom: 1px solid; border-right: 1px solid; }
+
+.work-title-frame:hover .hud-tick {
+  width: 18px;
+  height: 18px;
+}
+
+/* =========================
+   CATEGORY TITLE
+   ========================= */
+.category-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-left: 14px;
+  border-left: 3px solid var(--color-primary-green, #14664a);
+  font-family: "Courier New", monospace;
+}
+
+/* =========================
+   HORIZONTAL SCROLL SLIDER
+   ========================= */
+.slider-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.horizontal-scroll-container {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding: 10px 8px 24px 8px;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+
+  &::-webkit-scrollbar { display: none; }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scroll-card {
+  flex: 0 0 auto;
+  width: min(280px, 75vw);
+  cursor: pointer;
+}
+
+.scroll-card-wide {
+  width: min(440px, 85vw);
+}
+
+.scroll-card-caption {
+  width: 100%;
+  max-width: min(280px, 75vw);
+}
+
+.scroll-card-wide + .scroll-card-caption {
+  max-width: min(440px, 85vw);
+}
+
+/* =========================
+   SLIDER NAVIGATION BUTTONS
+   ========================= */
+.slider-btn {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  z-index: 10;
+
+  width: 44px;
+  height: 44px;
+  background: rgba(10, 10, 10, 0.85);
+  border: 1px solid var(--color-primary-green, #14664a);
+  color: var(--color-primary-green, #14664a);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  &:hover {
+    background: var(--color-primary-green, #14664a);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(20, 102, 74, 0.6);
+  }
+
+  &:active {
+    transform: translateY(-50%) scale(0.95);
+  }
+}
+
+.slider-btn-prev { left: 4px; }
+.slider-btn-next { right: 4px; }
+
+@media (max-width: 575.98px) {
+  .slider-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* =========================
+   MEDIA FRAME
+   ========================= */
+.media-frame {
+  position: relative;
+  padding: 10px;
+  border: 1px solid rgba(20, 102, 74, 0.35);
+  background: rgba(10, 10, 10, 0.5);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              border-color 0.4s ease,
+              box-shadow 0.4s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: var(--color-primary-green, #14664a);
+    box-shadow: 0 15px 40px -15px rgba(20, 102, 74, 0.45);
+  }
+}
+
+.media-frame-body {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #14181a;
+}
+
+.media-frame-body.aspect-16-9 { aspect-ratio: 16 / 9; }
+.media-frame-body.aspect-9-16 { aspect-ratio: 9 / 16; }
+
+/* Hover Overlay */
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.3s ease, background 0.3s ease;
+
+  svg {
+    filter: drop-shadow(0 0 10px rgba(20, 102, 74, 0.9));
+    transition: transform 0.3s ease;
+  }
+
+  span {
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .media-frame:hover & {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.75);
+
+    svg { transform: scale(1.15); }
+  }
+}
+
+.media-frame-tick {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--color-primary-green, #14664a);
+  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+  z-index: 2;
+}
+.media-frame-tick-tl { top: -1px; left: -1px; border-top: 1px solid; border-left: 1px solid; }
+.media-frame-tick-tr { top: -1px; right: -1px; border-top: 1px solid; border-right: 1px solid; }
+.media-frame-tick-bl { bottom: -1px; left: -1px; border-bottom: 1px solid; border-left: 1px solid; }
+.media-frame-tick-br { bottom: -1px; right: -1px; border-bottom: 1px solid; border-right: 1px solid; }
+
+.media-frame:hover .media-frame-tick {
+  width: 24px;
+  height: 24px;
+  border-color: #1a8c63;
+}
+
+.media-frame-index {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-primary-green, #14664a);
+  background: rgba(0, 0, 0, 0.6);
+  padding: 2px 6px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.media-frame-caption {
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.4);
+  transition: color 0.3s ease;
+}
+
+.media-frame:hover + .media-frame-caption,
+.media-frame-caption:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* =========================
+   BOOTSTRAP MODAL OVERRIDES
+   ========================= */
+.modal-content {
+  background-color: #0a0a0a !important;
+  border: 1px solid rgba(20, 102, 74, 0.35) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+  border-radius: 0;
+}
+
+.modal-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(20, 102, 74, 0.25) !important;
+}
+
+.modal-title {
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  color: var(--color-primary-green, #14664a);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 768px) {
+  .work-section { padding: 60px 0 80px; }
+
+  .work-title-frame {
+    padding: 12px 20px 12px 16px;
+    width: 100%;
+  }
+
+  .work-title-accent { height: 40%; }
+}

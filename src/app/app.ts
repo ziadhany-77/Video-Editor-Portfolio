@@ -1,5 +1,4 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 import { Navbar } from './components/navbar/navbar';
 import { Hero } from './components/hero/hero';
 import { Statistics } from './components/statistics/statistics';
@@ -9,7 +8,7 @@ import { Contact } from './components/contact/contact';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Navbar, Hero, Statistics, LatestWork, Testimonials, Contact],
+  imports: [Navbar, Hero, Statistics, LatestWork, Testimonials, Contact],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
