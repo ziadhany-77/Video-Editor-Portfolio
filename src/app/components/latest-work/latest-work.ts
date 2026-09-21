@@ -55,6 +55,26 @@ export class LatestWork implements OnInit {
   }
 
   /**
+   * Extract YouTube video ID from URL and return thumbnail URL
+   */
+  getYoutubeThumbnail(youtubeUrl: string, fallbackThumbnail: string): string {
+    if (!youtubeUrl) {
+      return fallbackThumbnail;
+    }
+
+    // Extract video ID from various YouTube URL formats
+    const videoIdMatch = youtubeUrl.match(/(?:embed\/|v=|vi\/|youtu\.be\/)([^?&\/\s]{11})/);
+    
+    if (videoIdMatch && videoIdMatch[1]) {
+      const videoId = videoIdMatch[1];
+      // Use maxresdefault for highest quality, fallback to hqdefault if not available
+      return `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+    }
+
+    return fallbackThumbnail;
+  }
+
+  /**
    * Get the aspect ratio class for video cards
    */
   getAspectRatioClass(category: WorkCategory): string {

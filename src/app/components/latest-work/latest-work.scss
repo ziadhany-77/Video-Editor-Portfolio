@@ -211,11 +211,6 @@
   width: 100%;
   overflow: hidden;
   background: #14181a;
-  pointer-events: none; /* Prevent videos from blocking scrolling on touch devices */
-
-  video {
-    pointer-events: none; /* Ensure videos don't intercept touch events */
-  }
 }
 
 .media-frame-body.aspect-16-9 { aspect-ratio: 16 / 9; }

@@ -57,16 +57,12 @@
                    [attr.data-bs-target]="'#modal-' + video.id">
                 <span class="media-frame-index">{{ (idx + 1).toString().padStart(2, '0') }}</span>
                 <div class="media-frame-body {{ getAspectRatioClass(category) }} position-relative">
-                  <video 
-                    [src]="'videos/' + video.id + '.mp4'" 
-                    [poster]="video.thumbnail" 
-                    autoplay 
-                    loop 
-                    muted 
-                    playsinline 
-                    preload="metadata" 
+                  <img 
+                    [src]="getYoutubeThumbnail(video.youtubeUrl, video.thumbnail)" 
+                    [alt]="video.title"
                     class="w-100 h-100" 
-                    style="object-fit: cover;"></video>
+                    style="object-fit: cover;"
+                    loading="lazy" />
                   <div class="video-overlay">
                     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M8 5v14l11-7z"/>
