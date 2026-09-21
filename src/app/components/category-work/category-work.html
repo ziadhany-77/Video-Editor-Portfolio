@@ -1,0 +1,140 @@
+<!-- =========================
+     CATEGORY WORK PAGE
+     ========================= -->
+<section class="category-work-section position-relative overflow-hidden">
+  <div class="work-hud position-absolute top-0 start-0 w-100 h-100" aria-hidden="true"></div>
+
+  <div class="container-fluid position-relative" style="z-index: 1;">
+
+    <!-- BACK BUTTON -->
+    <div class="row mb-4 pt-4">
+      <div class="col-12">
+        <button class="back-btn" (click)="goBack()" aria-label="Back to portfolio">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Back to Portfolio</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- CATEGORY NOT FOUND -->
+    @if (categoryNotFound) {
+      <div class="row">
+        <div class="col-12 text-center py-5">
+          <div class="not-found-content">
+            <h2 class="not-found-title mb-3">Category Not Found</h2>
+            <p class="not-found-text mb-4">The category you're looking for doesn't exist.</p>
+            <button class="back-btn-primary" (click)="goBack()">
+              Return to Portfolio
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- CATEGORY HEADER -->
+    @if (category) {
+      <div class="row mb-5">
+        <div class="col-12">
+          <div class="category-header-frame position-relative d-inline-block">
+            <span class="hud-tick hud-tick-tl"></span>
+            <span class="hud-tick hud-tick-tr"></span>
+            <span class="hud-tick hud-tick-bl"></span>
+            <span class="hud-tick hud-tick-br"></span>
+            <h1 class="category-header-title mb-0">{{ category.name }}</h1>
+            <span class="category-header-accent"></span>
+          </div>
+          <p class="category-subtitle mt-3">{{ category.videos.length }} Videos</p>
+        </div>
+      </div>
+
+      <!-- VIDEO GRID -->
+      <div class="row g-4">
+        @for (video of category.videos; track video.id; let idx = $index) {
+          <div class="col-12 col-sm-6 col-md-4" 
+               [ngClass]="getCardWidthClass(category) === 'video-card-wide' ? 'col-lg-4' : 'col-lg-3'">
+            <div class="media-frame video-card {{ getCardWidthClass(category) }}" 
+                 [attr.data-bs-toggle]="'modal'" 
+                 [attr.data-bs-target]="'#modal-' + video.id">
+              <span class="media-frame-index">{{ (idx + 1).toString().padStart(2, '0') }}</span>
+              <div class="media-frame-body {{ getAspectRatioClass(category) }} position-relative">
+                <video 
+                  [src]="'videos/' + video.id + '.mp4'" 
+                  [poster]="video.thumbnail" 
+                  autoplay 
+                  loop 
+                  muted 
+                  playsinline 
+                  preload="metadata" 
+                  class="w-100 h-100" 
+                  style="object-fit: cover;"></video>
+                <div class="video-overlay">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                  <span>Watch Full Video</span>
+                </div>
+              </div>
+              <span class="media-frame-tick media-frame-tick-tl"></span>
+              <span class="media-frame-tick media-frame-tick-tr"></span>
+              <span class="media-frame-tick media-frame-tick-bl"></span>
+              <span class="media-frame-tick media-frame-tick-br"></span>
+            </div>
+            <div class="video-card-caption text-center mt-2">
+              <h3 class="video-title">{{ video.title }}</h3>
+              <p class="video-meta">{{ video.description }} // {{ video.duration }}</p>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- BACK TO TOP BUTTON -->
+      <div class="row mt-5 pt-4 pb-5">
+        <div class="col-12 text-center">
+          <button class="back-btn-secondary" (click)="goBack()">
+            <span>View All Work</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    }
+
+  </div>
+</section>
+
+
+<!-- =========================
+     BOOTSTRAP MODALS
+     ========================= -->
+@if (category) {
+  @for (video of category.videos; track video.id) {
+    <div class="modal fade" [id]="'modal-' + video.id" tabindex="-1" [attr.aria-hidden]="true">
+      <div class="modal-dialog modal-dialog-centered" 
+           [ngClass]="getAspectRatioClass(category) === 'aspect-16-9' ? 'modal-xl' : 'modal-lg'">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">{{ video.title }}</h5>
+            <button 
+              type="button" 
+              class="btn-close btn-close-white" 
+              data-bs-dismiss="modal" 
+              [attr.aria-label]="'Close ' + video.title" 
+              (click)="stopModalVideo(video.id)"></button>
+          </div>
+          <div class="modal-body p-0">
+            <div class="ratio ratio-16x9">
+              <iframe 
+                [src]="getSafeUrl(video.youtubeUrl)" 
+                [title]="video.title" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+}

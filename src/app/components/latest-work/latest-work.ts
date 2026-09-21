@@ -1,149 +1,128 @@
 ﻿import {
   Component,
-  OnDestroy,
-  AfterViewInit,
-  HostListener,
+  OnInit,
+  PLATFORM_ID,
+  inject
 } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Router } from '@angular/router';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { WORK_CATEGORIES, getPreviewVideos } from './latest-work.data';
+import { WorkCategory, Video } from './latest-work.models';
 
 @Component({
   selector: 'app-latest-work',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './latest-work.html',
   styleUrl: './latest-work.scss',
 })
-export class LatestWork implements AfterViewInit, OnDestroy {
+export class LatestWork implements OnInit {
+  // Public data for template
+  categories = WORK_CATEGORIES;
 
-  // Width of one original set of cards per slider (half of total scrollWidth after cloning)
-  private setWidths: { [key: string]: number } = {};
+  // Platform check for SSR compatibility
+  private platformId = inject(PLATFORM_ID);
+  private isBrowser: boolean;
 
-  // Slider IDs this component manages
-  private readonly sliderIds = ['slider1', 'slider2'];
-
-  private resizeTimeout: any = null;
-  private scrollListeners: { [key: string]: (e: Event) => void } = {};
-
-  ngAfterViewInit(): void {
-    // Wait for DOM paint and media rendering
-    setTimeout(() => {
-      this.sliderIds.forEach(id => this.initSlider(id));
-    }, 150);
+  constructor(
+    private sanitizer: DomSanitizer,
+    private router: Router
+  ) {
+    this.isBrowser = isPlatformBrowser(this.platformId);
   }
 
-  @HostListener('window:resize')
-  onResize(): void {
-    clearTimeout(this.resizeTimeout);
-    this.resizeTimeout = setTimeout(() => {
-      this.sliderIds.forEach(id => {
-        const slider = document.getElementById(id);
-        if (slider) {
-          this.setWidths[id] = slider.scrollWidth / 2;
-        }
-      });
-    }, 200);
-  }
-
-  ngOnDestroy(): void {
-    // Clean up scroll listeners
-    this.sliderIds.forEach(id => {
-      const slider = document.getElementById(id);
-      if (slider && this.scrollListeners[id]) {
-        slider.removeEventListener('scroll', this.scrollListeners[id]);
-      }
-    });
-    clearTimeout(this.resizeTimeout);
-  }
-
-  // ---------------------------------------------------------------------------
-  // PRIVATE — setup
-  // ---------------------------------------------------------------------------
+  ngOnInit(): void {}
 
   /**
-   * Clones all cards to enable seamless wraparound,
-   * measures set-width and attaches seamless loop listeners.
+   * Get preview videos for a category (limited by previewLimit)
    */
-  private initSlider(sliderId: string): void {
-    const slider = document.getElementById(sliderId);
-    if (!slider || slider.hasAttribute('data-initialized')) return;
-
-    slider.setAttribute('data-initialized', 'true');
-
-    // Clone all original children once
-    const originals = Array.from(slider.children);
-    originals.forEach(child => slider.appendChild(child.cloneNode(true)));
-
-    // Half of total scrollWidth = width of one original set
-    this.setWidths[sliderId] = slider.scrollWidth / 2;
-
-    // Attach passive scroll listener for seamless loop on manual swipe / touch scroll
-    const onScroll = () => {
-      const setWidth = this.setWidths[sliderId];
-      if (!setWidth) return;
-
-      if (slider.scrollLeft >= setWidth * 1.95) {
-        slider.scrollLeft -= setWidth;
-      } else if (slider.scrollLeft <= 2) {
-        // Only wrap forward if user is swiping backward at the very start
-        // slider.scrollLeft += setWidth;
-      }
-    };
-
-    this.scrollListeners[sliderId] = onScroll;
-    slider.addEventListener('scroll', onScroll, { passive: true });
+  getPreviewVideos(category: WorkCategory): Video[] {
+    return getPreviewVideos(category);
   }
 
-  // ---------------------------------------------------------------------------
-  // PUBLIC — template bindings
-  // ---------------------------------------------------------------------------
+  /**
+   * Check if category has more videos than the preview limit
+   */
+  hasMoreVideos(category: WorkCategory): boolean {
+    return category.videos.length > category.previewLimit;
+  }
 
   /**
-   * Left / right nav buttons: scroll one card at a time with smooth animation.
-   * Handles wraparound using the clone trick so the loop is seamless.
+   * Navigate to category page
+   */
+  navigateToCategory(categoryId: string): void {
+    this.router.navigate(['/work', categoryId]);
+  }
+
+  /**
+   * Get the aspect ratio class for video cards
+   */
+  getAspectRatioClass(category: WorkCategory): string {
+    // Real estate videos use 16:9, reels and ads use 9:16
+    return category.id === 'real-estate' 
+      ? 'aspect-16-9' 
+      : 'aspect-9-16';
+  }
+
+  /**
+   * Get the card width class for video cards
+   */
+  getCardWidthClass(category: WorkCategory): string {
+    // Real estate videos are wider
+    return category.id === 'real-estate'
+      ? 'scroll-card-wide'
+      : '';
+  }
+
+  /**
+   * Manual scroll via the left/right buttons.
+   * Scrolls by exactly one card width + gap.
    */
   scrollSlider(sliderId: string, direction: 'left' | 'right'): void {
+    if (!this.isBrowser) return;
+
     const slider = document.getElementById(sliderId);
     if (!slider) return;
 
-    const firstCard = slider.querySelector('.scroll-card') as HTMLElement | null;
-    const cardWidth = firstCard?.offsetWidth ?? 280;
-    const gap = 24; // 1.5rem — matches SCSS gap
-    const step = cardWidth + gap;
+    // Detect which card width to use based on the first card's class
+    const firstCard = slider.querySelector('.scroll-card') as HTMLElement;
+    if (!firstCard) return;
 
-    let target = direction === 'left'
-      ? slider.scrollLeft - step
-      : slider.scrollLeft + step;
+    const cardWidth = firstCard.offsetWidth;
+    const gap = 24; // matches the 1.5rem gap in SCSS
+    const scrollAmount = cardWidth + gap;
 
-    const setWidth = this.setWidths[sliderId] ?? (slider.scrollWidth / 2);
+    const target = direction === 'left'
+      ? Math.max(0, slider.scrollLeft - scrollAmount)
+      : slider.scrollLeft + scrollAmount;
 
-    // Right edge: silently jump back before smooth-scrolling forward
-    if (target >= setWidth) {
-      slider.scrollLeft = target - setWidth;
-      target = slider.scrollLeft + step;
-    }
+    slider.scrollTo({ left: target, behavior: 'smooth' });
+  }
 
-    // Left edge: wrap to the clone zone equivalent
-    if (target < 0) {
-      slider.scrollLeft = setWidth + target;
-      target = slider.scrollLeft;
-    }
+  /**
+   * Stops the YouTube video inside a modal when it closes.
+   * Clears the iframe src to kill audio bleed.
+   */
+  stopModalVideo(videoId: string): void {
+    if (!this.isBrowser) return;
 
-    try {
-      slider.scrollTo({ left: target, behavior: 'smooth' });
-    } catch {
-      slider.scrollLeft = target;
+    const modalId = `modal-${videoId}`;
+    const modal = document.getElementById(modalId);
+    if (!modal) return;
+    
+    const iframe = modal.querySelector('iframe');
+    if (iframe) {
+      const currentSrc = iframe.getAttribute('src') || '';
+      // Briefly clear src to stop playback, then restore
+      iframe.setAttribute('src', '');
+      setTimeout(() => iframe.setAttribute('src', currentSrc), 50);
     }
   }
 
   /**
-   * Stops YouTube video inside a modal when closed to prevent background audio.
+   * Get sanitized YouTube URL for iframe
    */
-  stopModalVideo(modalId: string): void {
-    const modal = document.getElementById(modalId);
-    if (!modal) return;
-    const iframe = modal.querySelector('iframe') as HTMLIFrameElement | null;
-    if (iframe) {
-      const saved = iframe.src;
-      iframe.src = '';
-      setTimeout(() => { iframe.src = saved; }, 50);
-    }
+  getSafeUrl(url: string): SafeResourceUrl {
+    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
   }
 }
