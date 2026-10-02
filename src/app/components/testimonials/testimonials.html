@@ -1,5 +1,133 @@
-<section id="testimonials" class="testimonials-section py-4">
-  <div class="container text-center">
-    <h3 class="text-white-50 small text-uppercase tracking-wider">Client Reviews coming soon</h3>
+<!-- =========================
+     TESTIMONIALS SECTION
+     ========================= -->
+
+<section id="testimonials" class="testimonials-section position-relative overflow-hidden">
+
+  <div class="testimonials-hud position-absolute top-0 start-0 w-100 h-100" aria-hidden="true"></div>
+
+  <div class="container-fluid position-relative" style="z-index: 1;">
+    
+    <!-- SECTION TITLE -->
+    <div class="row mb-5">
+      <div class="col-12 text-center">
+        <div class="work-title-frame position-relative d-inline-block">
+          <span class="media-frame-tick media-frame-tick-tl"></span>
+          <span class="media-frame-tick media-frame-tick-tr"></span>
+          <span class="media-frame-tick media-frame-tick-bl"></span>
+          <span class="media-frame-tick media-frame-tick-br"></span>
+          <h2 class="work-title mb-0">What clients say</h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- HORIZONTAL SCROLL CAROUSEL -->
+    <div class="testimonials-scroll-wrapper">
+      <div id="testimonials-scroll-container" class="testimonials-scroll-container">
+        
+        <!-- ORIGINAL SET -->
+        @for (image of images; track image; let idx = $index) {
+          <div class="testimonial-card">
+            <div class="testimonial-image-wrapper">
+              <img 
+                [src]="image" 
+                [alt]="'Client testimonial ' + (idx + 1)"
+                class="testimonial-image"
+                loading="lazy">
+            </div>
+          </div>
+        }
+
+        <!-- CLONED SET FOR INFINITE LOOP -->
+        @for (image of images; track image; let idx = $index) {
+          <div class="testimonial-card">
+            <div class="testimonial-image-wrapper">
+              <img 
+                [src]="image" 
+                [alt]="'Client testimonial ' + (idx + 1)"
+                class="testimonial-image"
+                loading="lazy">
+            </div>
+          </div>
+        }
+
+      </div>
+    </div>
+
   </div>
+
+  <!-- =========================
+       VOICE NOTE TESTIMONIALS
+       ========================= -->
+  <div class="container-fluid position-relative mt-5" style="z-index: 1;">
+    
+
+    <!-- VOICE NOTES GRID -->
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-10 col-xl-8">
+        <div class="voice-notes-grid">
+          
+          @for (voiceNote of voiceNotes; track voiceNote.id; let idx = $index) {
+            <div class="voice-note-card">
+              <div class="voice-note-header">
+                <div class="voice-note-avatar">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <div class="voice-note-info">
+                  <span class="voice-note-client">{{ voiceNote.clientName }}</span>
+                </div>
+              </div>
+
+              <div class="voice-note-player">
+                <button 
+                  class="voice-note-play-btn"
+                  [class.playing]="currentPlayingId === voiceNote.id"
+                  (click)="toggleVoiceNote(voiceNote.id)"
+                  [attr.aria-label]="currentPlayingId === voiceNote.id ? 'Pause' : 'Play'">
+                  <svg *ngIf="currentPlayingId !== voiceNote.id" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                  <svg *ngIf="currentPlayingId === voiceNote.id" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="4" width="4" height="16"/>
+                    <rect x="14" y="4" width="4" height="16"/>
+                  </svg>
+                </button>
+
+                <div class="voice-note-waveform">
+                  <div class="waveform-bars">
+                    @for (bar of waveformBars; track $index) {
+                      <span class="waveform-bar" [style.height.%]="bar"></span>
+                    }
+                  </div>
+                  <div class="waveform-progress" [style.width.%]="getProgress(voiceNote.id)"></div>
+                </div>
+
+                <span class="voice-note-duration">{{ formatTime(getCurrentTime(voiceNote.id), voiceNote.duration) }}</span>
+
+                <audio 
+                  [id]="'audio-' + voiceNote.id"
+                  [src]="voiceNote.audioUrl"
+                  preload="metadata"
+                  (timeupdate)="onTimeUpdate(voiceNote.id)"
+                  (ended)="onAudioEnded(voiceNote.id)"
+                  (loadedmetadata)="onAudioLoaded(voiceNote.id)"
+                  (error)="onAudioError(voiceNote.id)"></audio>
+              </div>
+
+              <span class="media-frame-tick media-frame-tick-tl"></span>
+              <span class="media-frame-tick media-frame-tick-tr"></span>
+              <span class="media-frame-tick media-frame-tick-bl"></span>
+              <span class="media-frame-tick media-frame-tick-br"></span>
+            </div>
+          }
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
 </section>
