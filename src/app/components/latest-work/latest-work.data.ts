@@ -12,6 +12,14 @@ export const WORK_CATEGORIES: WorkCategory[] = [
     previewLimit: 5,
     videos: [
       {
+        id: 're-13',
+        title: 'Real Estate Video 13',
+        description: 'Property Showcase',
+        youtubeUrl: 'https://www.youtube.com/embed/eZiRQ9H4rk4',
+        thumbnail: '',
+        duration: '3:45'
+      },
+      {
         id: 're-1',
         title: 'Real Estate Video 1',
         description: 'Property Showcase',
