@@ -392,3 +392,39 @@
   .see-more-title { font-size: 1rem; }
   .see-more-count { font-size: 0.75rem; }
 }
+
+
+/* =========================
+   CUSTOM MODAL ASPECT RATIOS
+   ========================= */
+.modal-dialog.modal-16-9 {
+  max-width: 900px;
+}
+
+.modal-dialog.modal-9-16 {
+  max-width: 400px; /* Narrower width for vertical videos */
+  
+  .modal-content {
+    /* Ensure content fits nicely on mobile */
+    max-height: 90vh;
+  }
+}
+
+/* Bootstrap 5 doesn't have ratio-9-16 by default, so we define it */
+.ratio-9-16 {
+  --bs-aspect-ratio: 177.77%; /* (16 / 9) * 100 */
+}
+.ratio-16-9 {
+  --bs-aspect-ratio: 56.25%; /* (16 / 9) * 100 */
+}
+
+/* =========================
+   SCROLL CARD WIDTH VARIANTS
+   ========================= */
+.scroll-card-narrow {
+  width: min(200px, 60vw); /* Narrower for Reels/Shorts */
+}
+
+.scroll-card-narrow + .scroll-card-caption {
+  max-width: min(200px, 60vw);
+}

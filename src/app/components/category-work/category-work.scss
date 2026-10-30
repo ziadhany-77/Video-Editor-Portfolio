@@ -376,3 +376,54 @@
     font-size: 0.75rem;
   }
 }
+
+
+/* =========================
+   SINGLE SHARED MODAL STYLES
+   ========================= */
+.modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.85) !important;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1050;
+}
+
+.modal {
+  z-index: 1055;
+}
+
+.modal-9-16 {
+  max-width: 400px;
+}
+
+.modal-16-9 {
+  max-width: 900px;
+}
+
+.ratio-9-16 {
+  --bs-aspect-ratio: 177.77%; // 9:16
+}
+
+.ratio-16-9 {
+  --bs-aspect-ratio: 56.25%; // 16:9
+}
+
+.modal-content {
+  background-color: #0a0a0a !important;
+  border: 1px solid rgba(20, 102, 74, 0.35) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+  border-radius: 0;
+}
+
+.modal-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(20, 102, 74, 0.25) !important;
+}
+
+.modal-title {
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  color: var(--color-primary-green, #14664a);
+}

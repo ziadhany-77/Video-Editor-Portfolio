@@ -1,6 +1,3 @@
-<!-- =========================
-     MY WORK SECTION
-     ========================= -->
 <section id="work" class="work-section position-relative overflow-hidden">
   <div class="work-hud position-absolute top-0 start-0 w-100 h-100" aria-hidden="true"></div>
 
@@ -20,53 +17,29 @@
       </div>
     </div>
 
-    <!-- =========================
-         DYNAMIC CATEGORIES
-         Loop through each category
-         ========================= -->
+    <!-- DYNAMIC CATEGORIES -->
     @for (category of categories; track category.id) {
       <div class="category-block mb-5">
         <h3 class="category-title mb-4">{{ category.name }}</h3>
 
         <div class="slider-wrapper position-relative">
-          <button 
-            class="slider-btn slider-btn-prev" 
-            (click)="scrollSlider('slider-' + category.id, 'left')" 
-            [attr.aria-label]="'Previous ' + category.name">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
+          <button class="slider-btn slider-btn-prev" (click)="scrollSlider('slider-' + category.id, 'left')" [attr.aria-label]="'Previous ' + category.name">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
           </button>
-          <button 
-            class="slider-btn slider-btn-next" 
-            (click)="scrollSlider('slider-' + category.id, 'right')" 
-            [attr.aria-label]="'Next ' + category.name">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
+          <button class="slider-btn slider-btn-next" (click)="scrollSlider('slider-' + category.id, 'right')" [attr.aria-label]="'Next ' + category.name">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
 
-          <div 
-            [id]="'slider-' + category.id"
-            class="horizontal-scroll-container">
+          <div [id]="'slider-' + category.id" class="horizontal-scroll-container">
 
             <!-- VIDEO CARDS -->
             @for (video of getPreviewVideos(category); track video.id; let idx = $index) {
-              <div class="media-frame scroll-card {{ getCardWidthClass(category) }}" 
-                   [attr.data-bs-toggle]="'modal'" 
-                   [attr.data-bs-target]="'#modal-' + video.id">
+              <div class="media-frame scroll-card {{ getCardWidthClass(category) }}" (click)="openVideoModal(video, category)">
                 <span class="media-frame-index">{{ (idx + 1).toString().padStart(2, '0') }}</span>
                 <div class="media-frame-body {{ getAspectRatioClass(category) }} position-relative">
-                  <img 
-                    [src]="getYoutubeThumbnail(video.youtubeUrl, video.thumbnail)" 
-                    [alt]="video.title"
-                    class="w-100 h-100" 
-                    style="object-fit: cover;"
-                    loading="lazy" />
+                  <img [src]="getYoutubeThumbnail(video.youtubeUrl, video.thumbnail)" [alt]="video.title" class="w-100 h-100" style="object-fit: cover;" loading="lazy" />
                   <div class="video-overlay">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M8 5v14l11-7z"/>
-                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                     <span>Watch Full Video</span>
                   </div>
                 </div>
@@ -82,8 +55,7 @@
 
             <!-- SEE MORE CARD -->
             @if (hasMoreVideos(category)) {
-              <div class="media-frame scroll-card {{ getCardWidthClass(category) }} see-more-card" 
-                   (click)="navigateToCategory(category.id)">
+              <div class="media-frame scroll-card {{ getCardWidthClass(category) }} see-more-card" (click)="navigateToCategory(category.id)">
                 <div class="media-frame-body {{ getAspectRatioClass(category) }} position-relative d-flex align-items-center justify-content-center">
                   <div class="see-more-content text-center">
                     <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mb-3">
@@ -105,40 +77,36 @@
         </div>
       </div>
     }
-
   </div>
 </section>
 
-
 <!-- =========================
-     BOOTSTRAP MODALS (Dynamic)
+     SINGLE SHARED MODAL
      ========================= -->
-@for (category of categories; track category.id) {
-  @for (video of category.videos; track video.id) {
-    <div class="modal fade" [id]="'modal-' + video.id" tabindex="-1" [attr.aria-hidden]="true">
-      <div class="modal-dialog modal-dialog-centered" 
-           [ngClass]="getAspectRatioClass(category) === 'aspect-16-9' ? 'modal-xl' : 'modal-lg'">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title">{{ video.title }}</h5>
-            <button 
-              type="button" 
-              class="btn-close btn-close-white" 
-              data-bs-dismiss="modal" 
-              [attr.aria-label]="'Close ' + video.title" 
-              (click)="stopModalVideo(video.id)"></button>
-          </div>
-          <div class="modal-body p-0">
-            <div class="ratio ratio-16x9">
-              <iframe 
-                [src]="getSafeUrl(video.youtubeUrl)" 
-                [title]="video.title" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowfullscreen></iframe>
-            </div>
+@if (activeVideo && activeCategory) {
+  <!-- Backdrop -->
+  <div class="modal-backdrop fade show" (click)="closeVideoModal()"></div>
+  
+  <!-- Modal -->
+  <div class="modal fade show d-block" tabindex="-1" role="dialog" (click)="closeVideoModal()">
+    <div class="modal-dialog modal-dialog-centered" 
+         [ngClass]="getAspectRatioClass(activeCategory) === 'aspect-9-16' ? 'modal-9-16' : 'modal-16-9'" 
+         (click)="$event.stopPropagation()"> <!-- Prevent closing when clicking inside modal -->
+      
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">{{ activeVideo.title }}</h5>
+          <button type="button" class="btn-close btn-close-white" (click)="closeVideoModal()" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="ratio" [ngClass]="getAspectRatioClass(activeCategory) === 'aspect-9-16' ? 'ratio-9-16' : 'ratio-16-9'">
+            <iframe [src]="safeVideoUrl" 
+                    [title]="activeVideo.title" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen></iframe>
           </div>
         </div>
       </div>
     </div>
-  }
+  </div>
 }

@@ -25,15 +25,13 @@
           <div class="not-found-content">
             <h2 class="not-found-title mb-3">Category Not Found</h2>
             <p class="not-found-text mb-4">The category you're looking for doesn't exist.</p>
-            <button class="back-btn-primary" (click)="goBack()">
-              Return to Portfolio
-            </button>
+            <button class="back-btn-primary" (click)="goBack()">Return to Portfolio</button>
           </div>
         </div>
       </div>
     }
 
-    <!-- CATEGORY HEADER -->
+    <!-- CATEGORY HEADER & GRID -->
     @if (category) {
       <div class="row mb-5">
         <div class="col-12">
@@ -53,10 +51,10 @@
       <div class="row g-4">
         @for (video of category.videos; track video.id; let idx = $index) {
           <div class="col-12 col-sm-6 col-md-4" 
-               [ngClass]="getCardWidthClass(category) === 'video-card-wide' ? 'col-lg-4' : 'col-lg-3'">
-            <div class="media-frame video-card {{ getCardWidthClass(category) }}" 
-                 [attr.data-bs-toggle]="'modal'" 
-                 [attr.data-bs-target]="'#modal-' + video.id">
+               [ngClass]="getCardWidthClass(category) === 'scroll-card-narrow' ? 'col-lg-3' : 'col-lg-4'">
+            
+            <!-- Video Card -->
+            <div class="media-frame video-card {{ getCardWidthClass(category) }}" (click)="openVideoModal(video)">
               <span class="media-frame-index">{{ (idx + 1).toString().padStart(2, '0') }}</span>
               <div class="media-frame-body {{ getAspectRatioClass(category) }} position-relative">
                 <img 
@@ -64,7 +62,8 @@
                   [alt]="video.title"
                   class="w-100 h-100" 
                   style="object-fit: cover;"
-                  loading="lazy" />
+                  loading="lazy"
+                  (error)="handleImageError($event, video.youtubeUrl)" />
                 <div class="video-overlay">
                   <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M8 5v14l11-7z"/>
@@ -77,6 +76,7 @@
               <span class="media-frame-tick media-frame-tick-bl"></span>
               <span class="media-frame-tick media-frame-tick-br"></span>
             </div>
+            
             <div class="video-card-caption text-center mt-2">
               <h3 class="video-title">{{ video.title }}</h3>
               <p class="video-meta">{{ video.description }} // {{ video.duration }}</p>
@@ -97,40 +97,36 @@
         </div>
       </div>
     }
-
   </div>
 </section>
 
-
 <!-- =========================
-     BOOTSTRAP MODALS
+     SINGLE SHARED MODAL
      ========================= -->
-@if (category) {
-  @for (video of category.videos; track video.id) {
-    <div class="modal fade" [id]="'modal-' + video.id" tabindex="-1" [attr.aria-hidden]="true">
-      <div class="modal-dialog modal-dialog-centered" 
-           [ngClass]="getAspectRatioClass(category) === 'aspect-16-9' ? 'modal-xl' : 'modal-lg'">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title">{{ video.title }}</h5>
-            <button 
-              type="button" 
-              class="btn-close btn-close-white" 
-              data-bs-dismiss="modal" 
-              [attr.aria-label]="'Close ' + video.title" 
-              (click)="stopModalVideo(video.id)"></button>
-          </div>
-          <div class="modal-body p-0">
-            <div class="ratio ratio-16x9">
-              <iframe 
-                [src]="getSafeUrl(video.youtubeUrl)" 
-                [title]="video.title" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowfullscreen></iframe>
-            </div>
+@if (activeVideo && category) {
+  <!-- Backdrop -->
+  <div class="modal-backdrop fade show" (click)="closeVideoModal()"></div>
+  
+  <!-- Modal -->
+  <div class="modal fade show d-block" tabindex="-1" role="dialog" (click)="closeVideoModal()">
+    <div class="modal-dialog modal-dialog-centered" 
+         [ngClass]="getAspectRatioClass(category) === 'aspect-9-16' ? 'modal-9-16' : 'modal-16-9'" 
+         (click)="$event.stopPropagation()">
+      
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">{{ activeVideo.title }}</h5>
+          <button type="button" class="btn-close btn-close-white" (click)="closeVideoModal()" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="ratio" [ngClass]="getAspectRatioClass(category) === 'aspect-9-16' ? 'ratio-9-16' : 'ratio-16-9'">
+            <iframe [src]="safeVideoUrl" 
+                    [title]="activeVideo.title" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen></iframe>
           </div>
         </div>
       </div>
     </div>
-  }
+  </div>
 }

@@ -16,7 +16,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         title: 'Real Estate Video 1',
         description: 'Property Showcase',
         youtubeUrl: 'https://www.youtube.com/embed/jtesxDCCJJI',
-        thumbnail: 'assets/images/realestate.jpeg',
+        thumbnail: '',
         duration: '3:45'
       },
       {
@@ -24,7 +24,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         title: 'Real Estate Video 2',
         description: 'Property Showcase',
         youtubeUrl: 'https://www.youtube.com/embed/hpc_nBic-ig',
-        thumbnail: 'assets/images/realestate.jpeg',
+        thumbnail: '',
         duration: '2:30'
       },
       {
@@ -32,7 +32,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         title: 'Real Estate Video 3',
         description: 'Property Showcase',
         youtubeUrl: 'https://www.youtube.com/embed/BQbB2H95kkw',
-        thumbnail: 'assets/images/realestate.jpeg',
+        thumbnail: '',
         duration: '4:15'
       },
       {
@@ -40,7 +40,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         title: 'Real Estate Video 4',
         description: 'Property Showcase',
         youtubeUrl: 'https://www.youtube.com/embed/ikKz-WQSv8g',
-        thumbnail: 'assets/images/realestate.jpeg',
+        thumbnail: '',
         duration: '5:20'
       },
       {
@@ -48,7 +48,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         title: 'Real Estate Video 5',
         description: 'Property Showcase',
         youtubeUrl: 'https://www.youtube.com/embed/ogWIaDOJT4c',
-        thumbnail: 'assets/images/realestate.jpeg',
+        thumbnail: '',
         duration: '3:00'
       },
       {
@@ -56,7 +56,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         title: 'Real Estate Video 6',
         description: 'Property Showcase',
         youtubeUrl: 'https://www.youtube.com/embed/87KnJpylTng',
-        thumbnail: 'assets/images/realestate.jpeg',
+        thumbnail: '',
         duration: '2:45'
       },
       {
@@ -64,7 +64,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         title: 'Real Estate Video 7',
         description: 'Property Showcase',
         youtubeUrl: 'https://www.youtube.com/embed/9fSoqDRY2bY',
-        thumbnail: 'assets/images/realestate.jpeg',
+        thumbnail: '',
         duration: '3:30'
       },
       {
@@ -72,7 +72,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         title: 'Real Estate Video 8',
         description: 'Property Showcase',
         youtubeUrl: 'https://www.youtube.com/embed/Ik5ik4EJ10E',
-        thumbnail: 'assets/images/realestate.jpeg',
+        thumbnail: '',
         duration: '4:00'
       },
       {
@@ -80,7 +80,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         title: 'Real Estate Video 9',
         description: 'Property Showcase',
         youtubeUrl: 'https://www.youtube.com/embed/QyRiXYnrpQU',
-        thumbnail: 'assets/images/realestate.jpeg',
+        thumbnail: '',
         duration: '3:15'
       },
       {
@@ -88,7 +88,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         title: 'Real Estate Video 10',
         description: 'Property Showcase',
         youtubeUrl: 'https://www.youtube.com/embed/Syqg4nKMC5U',
-        thumbnail: 'assets/images/realestate.jpeg',
+        thumbnail: '',
         duration: '2:50'
       },
       {
@@ -96,7 +96,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         title: 'Real Estate Video 11',
         description: 'Property Showcase',
         youtubeUrl: 'https://www.youtube.com/embed/1XFuboH4ulo',
-        thumbnail: 'assets/images/realestate.jpeg',
+        thumbnail: '',
         duration: '3:40'
       },
       {
@@ -104,7 +104,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         title: 'Real Estate Video 12',
         description: 'Property Showcase',
         youtubeUrl: 'https://www.youtube.com/embed/C5bx3uVrO54',
-        thumbnail: 'assets/images/realestate.jpeg',
+        thumbnail: '',
         duration: '4:10'
       }
     ]
