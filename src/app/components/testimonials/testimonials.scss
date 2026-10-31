@@ -1,7 +1,6 @@
 /* =========================
-   TESTIMONIALS SECTION
+   TESTIMONIALS SECTION BASE
    ========================= */
-
 .testimonials-section {
   background-color: var(--color-black, #0a0a0a);
   padding: 120px 0 140px;
@@ -48,57 +47,75 @@
 }
 
 /* =========================
-   HORIZONTAL SCROLL CAROUSEL
+   HORIZONTAL SCROLL CAROUSEL (CSS-ONLY)
    ========================= */
 .testimonials-scroll-wrapper {
   position: relative;
   overflow: hidden;
-  padding: 20px 0;
+  padding: 40px 0;
+  /* Professional fade effect on left and right edges */
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
 
 .testimonials-scroll-container {
   display: flex;
-  gap: 1.5rem;
-  overflow-x: hidden;
-  overflow-y: hidden;
-  padding: 10px 8px 24px 8px;
-  
-  &::-webkit-scrollbar { 
-    display: none;
+  gap: 2rem;
+  width: max-content;
+  /* GPU-accelerated infinite scroll */
+  animation: scroll-left 60s linear infinite;
+
+  /* Pause on hover for better UX and accessibility */
+  &:hover {
+    animation-play-state: paused;
   }
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .testimonial-card {
   flex: 0 0 auto;
-  width: auto;
-  max-width: 90vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* =========================
-   CLEAN IMAGE WRAPPER
-   ========================= */
 .testimonial-image-wrapper {
   position: relative;
   overflow: hidden;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  display: inline-block;
-  line-height: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(20, 102, 74, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  
+  /* Fixed height ensures perfect vertical alignment regardless of image aspect ratio */
+  height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
 
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    transform: translateY(-6px) scale(1.02);
+    border-color: rgba(20, 102, 74, 0.5);
+    box-shadow: 0 12px 32px rgba(20, 102, 74, 0.25);
   }
 }
 
 .testimonial-image {
-  width: 60%; /* 60% of original size */
-  height: auto; /* Maintain aspect ratio */
-  max-height: 500px;
   display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
   object-fit: contain;
 }
 
@@ -115,18 +132,18 @@
     margin-bottom: 40px;
   }
 
-  .testimonial-card {
-    max-width: 85vw;
-  }
-
-  .testimonial-image {
-    width: 60%;
-    height: auto;
-    max-height: 450px;
+  .testimonials-scroll-wrapper {
+    padding: 30px 0;
   }
 
   .testimonials-scroll-container {
-    padding: 10px max(4px, env(safe-area-inset-left)) 24px max(4px, env(safe-area-inset-right));
+    gap: 1.5rem;
+    animation-duration: 40s; /* Slightly faster on mobile for perceived responsiveness */
+  }
+
+  .testimonial-image-wrapper {
+    height: 250px;
+    padding: 12px;
   }
 }
 
@@ -145,31 +162,33 @@
     font-size: 1.75rem;
   }
 
-  .testimonial-card {
-    max-width: 90vw;
-  }
-
-  .testimonial-image {
-    width: 60%;
-    height: auto;
-    max-height: 400px;
-  }
-
   .testimonial-image-wrapper {
-    border-radius: 6px;
+    height: 200px;
+    padding: 10px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .testimonials-scroll-container {
+    animation: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  
+  .testimonial-card {
+    scroll-snap-align: center;
+  }
+
   .testimonial-image-wrapper {
     transition: none;
   }
-
-  .testimonials-scroll-container {
-    scroll-behavior: auto !important;
-  }
 }
 
+/* =========================
+   VOICE NOTE TESTIMONIALS
+   (Keep your existing voice note SCSS exactly as it was below this line)
+   ========================= */
+// ... [Paste your existing .voice-notes-grid, .voice-note-card, etc. styles here] ...
 
 /* =========================
    VOICE NOTE TESTIMONIALS

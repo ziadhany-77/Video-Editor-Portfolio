@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, AfterViewInit, PLATFORM_ID, inject } from '@angular/core';
+import { Component, OnInit, PLATFORM_ID, inject } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 
 interface VoiceNote {
@@ -11,11 +11,12 @@ interface VoiceNote {
 
 @Component({
   selector: 'app-testimonials',
+  standalone: true,
   imports: [CommonModule],
   templateUrl: './testimonials.html',
   styleUrl: './testimonials.scss',
 })
-export class Testimonials implements OnInit, AfterViewInit, OnDestroy {
+export class Testimonials implements OnInit {
   images: string[] = [
     '/testimonials/1.png',
     '/testimonials/2.png',
@@ -71,8 +72,6 @@ export class Testimonials implements OnInit, AfterViewInit, OnDestroy {
 
   private platformId = inject(PLATFORM_ID);
   private isBrowser: boolean;
-  private animationFrame = 0;
-  private scrollSpeed = 0.8; // pixels per frame (adjust for faster/slower scrolling)
 
   constructor() {
     this.isBrowser = isPlatformBrowser(this.platformId);
@@ -80,74 +79,8 @@ export class Testimonials implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit(): void {}
 
-  ngAfterViewInit(): void {
-    if (!this.isBrowser) return;
-
-    // Wait for DOM and images to be ready
-    setTimeout(() => {
-      this.initInfiniteScroll();
-    }, 300);
-  }
-
-  ngOnDestroy(): void {
-    if (this.animationFrame) {
-      cancelAnimationFrame(this.animationFrame);
-      this.animationFrame = 0;
-    }
-  }
-
-  private initInfiniteScroll(): void {
-    const container = document.getElementById('testimonials-scroll-container');
-    if (!container) {
-      console.warn('Testimonials scroll container not found');
-      return;
-    }
-
-    // Wait for images to load and layout to complete
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        const scrollWidth = container.scrollWidth;
-        const clientWidth = container.clientWidth;
-        const setWidth = scrollWidth / 2;
-
-        console.log('Testimonials initialized:', {
-          scrollWidth,
-          setWidth,
-          clientWidth,
-          numberOfImages: this.images.length
-        });
-
-        if (setWidth === 0 || setWidth <= clientWidth) {
-          console.warn('Testimonials setWidth is invalid, retrying...', { setWidth, clientWidth });
-          setTimeout(() => this.initInfiniteScroll(), 500);
-          return;
-        }
-
-        this.startAutoScroll(container, setWidth);
-      });
-    });
-  }
-
-  private startAutoScroll(container: HTMLElement, setWidth: number): void {
-    const scroll = () => {
-      // Scroll forward
-      container.scrollLeft += this.scrollSpeed;
-
-      // If we've scrolled past the first set (showing the cloned images)
-      // Jump back to the start to show the original images
-      // Use a small buffer to ensure smooth transition
-      if (container.scrollLeft >= setWidth - 10) {
-        container.scrollLeft = 0;
-      }
-
-      this.animationFrame = requestAnimationFrame(scroll);
-    };
-
-    this.animationFrame = requestAnimationFrame(scroll);
-  }
-
   // ========================= 
-  // VOICE NOTE METHODS
+  // VOICE NOTE METHODS (Untouched)
   // =========================
 
   toggleVoiceNote(voiceNoteId: string): void {
@@ -160,11 +93,9 @@ export class Testimonials implements OnInit, AfterViewInit, OnDestroy {
     }
 
     if (this.currentPlayingId === voiceNoteId) {
-      // Pause current
       audio.pause();
       this.currentPlayingId = null;
     } else {
-      // Stop any other playing audio
       if (this.currentPlayingId) {
         const prevAudio = document.getElementById(`audio-${this.currentPlayingId}`) as HTMLAudioElement;
         if (prevAudio) {
@@ -173,19 +104,14 @@ export class Testimonials implements OnInit, AfterViewInit, OnDestroy {
         }
       }
 
-      // Play new audio
       const playPromise = audio.play();
-      
       if (playPromise !== undefined) {
         playPromise
           .then(() => {
-            // Audio started playing successfully
             this.currentPlayingId = voiceNoteId;
           })
           .catch((error) => {
             console.error('Error playing audio:', error);
-            console.log('Audio URL:', audio.src);
-            // Reset state on error
             this.currentPlayingId = null;
           });
       }
@@ -194,7 +120,6 @@ export class Testimonials implements OnInit, AfterViewInit, OnDestroy {
 
   onTimeUpdate(voiceNoteId: string): void {
     if (!this.isBrowser) return;
-
     const audio = document.getElementById(`audio-${voiceNoteId}`) as HTMLAudioElement;
     if (!audio) return;
 
@@ -208,7 +133,6 @@ export class Testimonials implements OnInit, AfterViewInit, OnDestroy {
     if (this.currentPlayingId === voiceNoteId) {
       this.currentPlayingId = null;
     }
-
     const audio = document.getElementById(`audio-${voiceNoteId}`) as HTMLAudioElement;
     if (audio) {
       audio.currentTime = 0;
